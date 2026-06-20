@@ -1,0 +1,89 @@
+/* style.css
+   Mobile-first. El canvas ocupa toda la pantalla; no hay elementos de UI clickeables
+   tradicionales (botones), solo overlays informativos/decorativos.
+*/
+
+@font-face {
+  font-family: 'Fredoka';
+  src: local('Fredoka');
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #2A3D24;
+  font-family: 'Fredoka', 'Segoe UI', sans-serif;
+  touch-action: none; /* evita scroll/zoom accidental al jugar */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* ---------- Overlay de inicio ---------- */
+/* No es un botón de juego: es la puerta de entrada necesaria para desbloquear audio
+   en navegadores. Se presenta como invitación ("toca para comenzar"), no como control. */
+#start-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: radial-gradient(ellipse at 50% 30%, #4C7E40 0%, #233A1E 75%, #161F13 100%);
+  color: #FBF3E3;
+  text-align: center;
+  padding: 24px;
+  transition: opacity 0.6s ease;
+}
+
+#start-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#start-overlay h1 {
+  font-size: clamp(28px, 7vw, 42px);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+#start-overlay p {
+  font-size: clamp(14px, 4vw, 17px);
+  opacity: 0.85;
+  max-width: 320px;
+  line-height: 1.5;
+}
+
+#start-overlay .pulse-hint {
+  margin-top: 8px;
+  font-size: clamp(13px, 3.6vw, 15px);
+  opacity: 0.7;
+  animation: pulseHint 1.8s ease-in-out infinite;
+}
+
+@keyframes pulseHint {
+  0%, 100% { opacity: 0.45; transform: translateY(0); }
+  50% { opacity: 0.9; transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #start-overlay .pulse-hint {
+    animation: none;
+  }
+}
